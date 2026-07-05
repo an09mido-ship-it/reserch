@@ -1,0 +1,43 @@
+{
+  "entities": {
+    "User": {
+      "title": "User",
+      "description": "User profile with status and session tracking",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "email": { "type": "string" },
+        "displayName": { "type": "string" },
+        "role": { "type": "string", "enum": ["user", "admin"] },
+        "status": { "type": "string", "enum": ["pending", "approved", "blocked"] },
+        "accountStatus": { "type": "string", "enum": ["pending_payment", "active", "banned"] },
+        "subscriptionStartDate": { "type": "string", "format": "date-time" },
+        "lastRenewalDate": { "type": "string", "format": "date-time" },
+        "lastSessionId": { "type": "string" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "status"]
+    },
+    "SearchHistory": {
+      "title": "Search History",
+      "description": "Log of search activities",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "timestamp": { "type": "string", "format": "date-time" },
+        "plateCount": { "type": "number" },
+        "matchesFound": { "type": "number" }
+      }
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": "User",
+      "description": "User profiles"
+    },
+    "/search_history/{historyId}": {
+      "schema": "SearchHistory",
+      "description": "User search logs"
+    }
+  }
+}
